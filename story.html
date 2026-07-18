@@ -1,0 +1,1827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>For My Cutiee Dikshya 💕 | A Love Story by Bimarsh</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+  --pink-soft: #ffd1dc;
+  --pink-warm: #ffb7c5;
+  --pink-deep: #ff8fab;
+  --lavender: #e0c3fc;
+  --lavender-soft: #f0e6ff;
+  --cream: #fff8f0;
+  --green-soft: #c8e6c9;
+  --green-pastel: #e8f5e9;
+  --sky-soft: #e3f2fd;
+  --gold: #ffe082;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  overflow-x: hidden;
+  color: #4a4a4a;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-script { font-family: 'Dancing Script', cursive; }
+.font-display { font-family: 'Playfair Display', serif; }
+
+/* ========== FLOATING ELEMENTS ========== */
+.flower-petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  font-size: 18px;
+  animation: petalFall linear infinite;
+  opacity: 0.7;
+}
+@keyframes petalFall {
+  0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(720deg) translateX(30px); opacity: 0; }
+}
+
+.sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  font-size: 12px;
+  animation: sparkleFloat 3s ease-in-out infinite;
+}
+@keyframes sparkleFloat {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+/* ========== INTRO SCREEN ========== */
+#intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: linear-gradient(135deg, #ffd1dc 0%, #e0c3fc 30%, #c8e6c9 70%, #ffe082 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+#intro-screen.hidden-intro {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+.moon-glow {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, #fff8e1 0%, #ffe082 40%, transparent 70%);
+  border-radius: 50%;
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  animation: moonPulse 4s ease-in-out infinite;
+}
+@keyframes moonPulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+
+.star-twinkle {
+  position: absolute;
+  font-size: 14px;
+  animation: twinkle 2s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.intro-title {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(255, 105, 180, 0.4);
+  margin-bottom: 0.5rem;
+}
+
+.intro-subtitle {
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  color: rgba(255,255,255,0.9);
+  margin-bottom: 2rem;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.photo-montage {
+  width: 280px;
+  height: 200px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  border: 2px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-montage::before {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, #ff8fab, #e0c3fc);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  border: 3px solid rgba(255,255,255,0.5);
+  box-shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Nunito', sans-serif;
+  letter-spacing: 1px;
+}
+.start-btn:hover, .start-btn:active {
+  transform: scale(1.05);
+  box-shadow: 0 12px 40px rgba(255, 105, 180, 0.5);
+}
+
+.music-note {
+  position: absolute;
+  font-size: 20px;
+  animation: musicFloat 3s ease-in-out infinite;
+}
+@keyframes musicFloat {
+  0%, 100% { transform: translateY(0) rotate(-10deg); }
+  50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+/* ========== MAIN CONTENT ========== */
+#main-content {
+  display: none;
+}
+
+/* ========== CHAPTER CARDS ========== */
+.chapter {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+}
+
+.chapter-number {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ff8fab;
+  margin-bottom: 0.5rem;
+}
+
+.chapter-title {
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  color: #4a4a4a;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.chapter-text {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.chapter-emoji {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+/* ========== ANIMATED SCENES ========== */
+.classroom-scene {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(180deg, #e3f2fd 0%, #fff3e0 100%);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.desk {
+  position: absolute;
+  bottom: 40px;
+  width: 80%;
+  left: 10%;
+  height: 8px;
+  background: #8d6e63;
+  border-radius: 4px;
+}
+
+.person {
+  position: absolute;
+  bottom: 48px;
+  font-size: 2.5rem;
+  animation: personBounce 2s ease-in-out infinite;
+}
+.person-left { left: 20%; animation-delay: 0s; }
+.person-right { right: 20%; animation-delay: 1s; }
+
+@keyframes personBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.speech-bubble {
+  position: absolute;
+  background: white;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-size: 0.7rem;
+  color: #ff8fab;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  animation: bubblePop 3s ease-in-out infinite;
+}
+.bubble-left { top: 30px; left: 15%; animation-delay: 0.5s; }
+.bubble-right { top: 50px; right: 15%; animation-delay: 2s; }
+
+@keyframes bubblePop {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  30%, 70% { opacity: 1; transform: scale(1); }
+}
+
+/* Night sky scene */
+.night-sky {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(180deg, #1a237e 0%, #3949ab 40%, #7986cb 100%);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.night-moon {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 3rem;
+  filter: drop-shadow(0 0 20px rgba(255,255,200,0.6));
+  animation: moonGlow 3s ease-in-out infinite;
+}
+@keyframes moonGlow {
+  0%, 100% { filter: drop-shadow(0 0 15px rgba(255,255,200,0.4)); }
+  50% { filter: drop-shadow(0 0 30px rgba(255,255,200,0.8)); }
+}
+
+.floating-message {
+  position: absolute;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(5px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.9);
+  border: 1px solid rgba(255,255,255,0.2);
+  animation: msgFloat 4s ease-in-out infinite;
+}
+.msg1 { top: 30%; left: 10%; animation-delay: 0s; }
+.msg2 { top: 50%; right: 10%; animation-delay: 1.5s; }
+.msg3 { top: 70%; left: 25%; animation-delay: 3s; }
+
+@keyframes msgFloat {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50% { transform: translateY(-15px); opacity: 1; }
+}
+
+/* Hiking scene */
+.mountain-scene {
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 50%, #C8E6C9 100%);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin: 1rem 0;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.mountain {
+  position: absolute;
+  bottom: 0;
+}
+.mtn1 { left: 0; width: 60%; height: 120px; background: linear-gradient(135deg, #81C784, #4CAF50); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); border-radius: 0 0 0 20px; }
+.mtn2 { right: 0; width: 55%; height: 100px; background: linear-gradient(135deg, #A5D6A7, #66BB6A); clip-path: polygon(50% 0%, 0% 100%, 100% 100%); border-radius: 0 0 20px 0; }
+
+.hiker-couple {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  animation: hikerWalk 3s ease-in-out infinite;
+}
+@keyframes hikerWalk {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
+
+.flower-field {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 40px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  padding: 0 10px;
+  font-size: 1.2rem;
+}
+
+/* Character section */
+.quality-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, #ffd1dc, #e0c3fc);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  margin: 0.25rem;
+  box-shadow: 0 2px 8px rgba(255, 105, 180, 0.2);
+}
+
+.love-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(255, 209, 220, 0.3);
+  border-radius: 16px;
+  margin: 0.5rem 0;
+  transition: all 0.3s ease;
+}
+.love-item:hover {
+  transform: translateX(5px);
+  background: rgba(255, 209, 220, 0.5);
+}
+
+/* Love letter */
+.love-letter-bg {
+  background: linear-gradient(135deg, #fff8f0, #ffe4e1);
+  border: 2px solid rgba(255, 182, 193, 0.3);
+  position: relative;
+}
+.love-letter-bg::before {
+  content: "💌";
+  position: absolute;
+  top: -15px;
+  right: 20px;
+  font-size: 2rem;
+  background: white;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.letter-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.15rem;
+  line-height: 2;
+  color: #5a4a4a;
+}
+
+/* Doctor dream */
+.doctor-scene {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 100%);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  margin: 1rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255,255,255,0.5);
+}
+
+.doctor-avatar {
+  font-size: 4rem;
+  animation: doctorPulse 2s ease-in-out infinite;
+}
+@keyframes doctorPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.stethoscope {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: stethFloat 3s ease-in-out infinite;
+}
+
+/* Future vision */
+.future-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.future-item {
+  background: rgba(255,255,255,0.6);
+  border-radius: 16px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.8);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.future-item:hover, .future-item:active {
+  transform: scale(1.05);
+  background: rgba(255,255,255,0.9);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.future-emoji {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.future-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #666;
+}
+
+/* Photo gallery */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.photo-slot {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, rgba(255,209,220,0.4), rgba(224,195,252,0.4));
+  border-radius: 16px;
+  border: 2px dashed rgba(255,143,171,0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  min-height: 120px;
+}
+.photo-slot:hover {
+  border-color: rgba(255,143,171,0.8);
+  background: linear-gradient(135deg, rgba(255,209,220,0.6), rgba(224,195,252,0.6));
+}
+
+/* Final section */
+.final-section {
+  background: linear-gradient(180deg, #1a237e 0%, #311b92 50%, #4a148c 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-moon {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 40px rgba(255,255,200,0.5));
+  animation: finalMoonGlow 4s ease-in-out infinite;
+}
+@keyframes finalMoonGlow {
+  0%, 100% { filter: drop-shadow(0 0 30px rgba(255,255,200,0.4)); transform: scale(1); }
+  50% { filter: drop-shadow(0 0 60px rgba(255,255,200,0.8)); transform: scale(1.05); }
+}
+
+.final-text {
+  color: rgba(255,255,255,0.95);
+  text-align: center;
+  font-size: clamp(1.2rem, 5vw, 1.6rem);
+  line-height: 2;
+  max-width: 400px;
+}
+
+.final-signature {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: #ffd1dc;
+  margin-top: 2rem;
+}
+
+/* Navigation dots */
+.nav-dots {
+  position: fixed;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,143,171,0.3);
+  border: 2px solid rgba(255,143,171,0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.nav-dot.active {
+  background: #ff8fab;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(255,143,171,0.5);
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollBounce 2s ease-in-out infinite;
+  color: rgba(255,255,255,0.7);
+  font-size: 1.5rem;
+}
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(10px); }
+}
+
+/* Progress bar */
+.progress-bar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.3);
+  z-index: 200;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff8fab, #e0c3fc, #81c784);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Heart burst animation */
+.heart-burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 3000;
+  font-size: 24px;
+  animation: heartBurstAnim 1.5s ease-out forwards;
+}
+@keyframes heartBurstAnim {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  100% { transform: scale(2) rotate(360deg) translateY(-100px); opacity: 0; }
+}
+
+/* Interactive flowers */
+.interactive-flower {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+.interactive-flower:hover {
+  transform: scale(1.3) rotate(15deg);
+}
+.interactive-flower.clicked {
+  animation: flowerBloom 0.6s ease-out;
+}
+@keyframes flowerBloom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.5) rotate(20deg); }
+  100% { transform: scale(1.2) rotate(10deg); }
+}
+
+/* ========== LOVE QUIZ SECTION ========== */
+.quiz-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff0f5 0%, #ffd1dc 30%, #e0c3fc 70%, #f0e6ff 100%);
+}
+
+.quiz-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(20px);
+  border-radius: 32px;
+  border: 2px solid rgba(255, 143, 171, 0.3);
+  box-shadow: 0 12px 40px rgba(255, 105, 180, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 2rem 1.5rem;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  text-align: center;
+}
+
+.quiz-title {
+  font-size: clamp(1.8rem, 7vw, 2.5rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #ff8fab, #e91e63, #9c27b0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-subtitle {
+  font-size: 1rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.quiz-emoji {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: bounceEmoji 2s ease-in-out infinite;
+}
+@keyframes bounceEmoji {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.quiz-question {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4a4a4a;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quiz-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  min-height: 60px;
+  position: relative;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #66bb6a, #43a047);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 0.875rem 2rem;
+  border-radius: 50px;
+  border: 3px solid rgba(255,255,255,0.5);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Nunito', sans-serif;
+  min-width: 120px;
+}
+.btn-yes:hover, .btn-yes:active {
+  transform: scale(1.08);
+  box-shadow: 0 8px 28px rgba(76, 175, 80, 0.5);
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #ef5350, #d32f2f);
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  padding: 0.875rem 2rem;
+  border-radius: 50px;
+  border: 3px solid rgba(255,255,255,0.5);
+  box-shadow: 0 6px 20px rgba(244, 67, 54, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Nunito', sans-serif;
+  min-width: 120px;
+  position: relative;
+}
+
+.btn-no-running {
+  position: absolute !important;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+  z-index: 100;
+}
+
+.quiz-progress {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 143, 171, 0.15);
+  border-radius: 10px;
+  margin: 1.5rem 0 1rem;
+  overflow: hidden;
+}
+
+.quiz-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff8fab, #e91e63, #9c27b0);
+  border-radius: 10px;
+  transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  width: 0%;
+}
+
+.quiz-counter {
+  font-size: 0.8rem;
+  color: #ff8fab;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.yes-response {
+  animation: popInResponse 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popInResponse {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.yes-emoji {
+  font-size: 5rem;
+  animation: heartbeat 1.2s ease-in-out infinite;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+}
+
+.yes-text {
+  font-size: 1.15rem;
+  color: #e91e63;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, #ff8fab, #e91e63);
+  color: white;
+  font-weight: 800;
+  font-size: 1rem;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  border: 3px solid rgba(255,255,255,0.5);
+  box-shadow: 0 6px 20px rgba(233, 30, 99, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Nunito', sans-serif;
+}
+.btn-next:hover, .btn-next:active {
+  transform: scale(1.05);
+}
+
+.no-reaction {
+  font-size: 0.9rem;
+  color: #ef5350;
+  font-weight: 700;
+  margin-top: 1rem;
+  min-height: 24px;
+  animation: shakeText 0.4s ease-in-out;
+}
+@keyframes shakeText {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.how-much-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.how-much-btn {
+  background: linear-gradient(135deg, #ffd1dc, #e0c3fc);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 1rem 0.5rem;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.5);
+  box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Nunito', sans-serif;
+}
+.how-much-btn:hover, .how-much-btn:active {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+}
+
+.quiz-final-emoji {
+  font-size: 6rem;
+  animation: heartbeat 1s ease-in-out infinite;
+  display: inline-block;
+}
+
+.quiz-final-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #e91e63;
+  margin: 1rem 0;
+  line-height: 1.6;
+}
+
+.confetti-piece {
+  position: fixed;
+  pointer-events: none;
+  z-index: 4000;
+  font-size: 20px;
+  animation: confettiFall 2s ease-out forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
+}
+
+@media (min-width: 768px) {
+  .chapter { padding: 3rem; }
+  .glass-card { max-width: 500px; padding: 2.5rem; }
+  .future-grid { grid-template-columns: repeat(3, 1fr); }
+  .photo-grid { grid-template-columns: repeat(3, 1fr); }
+  .quiz-card { max-width: 500px; padding: 2.5rem; }
+}
+
+.touch-feedback {
+  transition: transform 0.15s ease;
+}
+.touch-feedback:active {
+  transform: scale(0.97);
+}
+</style>
+</head>
+<body>
+
+<div id="floating-bg"></div>
+
+<div class="progress-bar-container">
+  <div class="progress-bar-fill" id="progress-fill"></div>
+</div>
+
+<div class="nav-dots" id="nav-dots"></div>
+
+<div id="intro-screen">
+  <div class="moon-glow"></div>
+  <div class="star-twinkle" style="top:15%;left:20%;">⭐</div>
+  <div class="star-twinkle" style="top:25%;left:70%;animation-delay:0.5s;">✨</div>
+  <div class="star-twinkle" style="top:10%;left:50%;animation-delay:1s;">🌟</div>
+  <div class="star-twinkle" style="top:35%;left:15%;animation-delay:1.5s;">⭐</div>
+  <div class="star-twinkle" style="top:20%;left:85%;animation-delay:0.8s;">✨</div>
+
+  <div class="music-note" style="bottom:25%;left:15%;">🎵</div>
+  <div class="music-note" style="bottom:30%;right:15%;animation-delay:1s;">🎶</div>
+  <div class="music-note" style="bottom:20%;left:40%;animation-delay:2s;">💿</div>
+
+  <h1 class="intro-title font-script">For My Cutiee</h1>
+  <p class="intro-subtitle">A love story written just for Dikshya 💕</p>
+
+      <div class="photo-montage">
+    <img src="1.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:24px;">
+  </div>
+  <audio autoplay loop><source src="u.mp3" type="audio/mpeg"></audio>
+
+  <button class="start-btn touch-feedback" onclick="startStory()">
+    Start Our Story ❤️
+  </button>
+
+  <p style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-top:2rem;">Made with endless love by Bimarsh</p>
+</div>
+
+<div id="main-content">
+
+<!-- ========== CHAPTER 1: WHERE EVERYTHING BEGAN ========== -->
+<section class="chapter" id="chapter-1" style="background: linear-gradient(180deg, #e3f2fd 0%, #fff8f0 100%);">
+  <div class="glass-card reveal">
+    <div class="chapter-number">Chapter One</div>
+    <div class="chapter-emoji">🏫💕</div>
+    <h2 class="chapter-title font-display">Where Everything Began</h2>
+
+    <div class="classroom-scene">
+      <div class="desk"></div>
+      <div class="person person-left">👦</div>
+      <div class="person person-right">👧</div>
+      <div class="speech-bubble bubble-left">"Hey! 👋"</div>
+      <div class="speech-bubble bubble-right">"Have you watched Kabhi Mein Kabhi Tum? 📺"</div>
+    </div>
+
+    <p class="chapter-text">
+      We didn't know that an ordinary conversation on a school bench would become the beginning of something so beautiful. 
+      <br><br>
+      <span style="color:#ff8fab;font-weight:700;">She started it.</span> She recommended me a Pakistani drama — <em>"Kabhi Mein Kabhi Tum"</em> — and little did we know, our own story was just beginning. 🎬💕
+    </p>
+
+    <div class="photo-grid">
+      <div class="photo-slot">
+  <img src="2.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+</div>
+      <div class="photo-slot">
+               <img src="3.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+    </div>
+  </div>
+  <div class="scroll-hint">👇</div>
+</section>
+
+<!-- ========== CHAPTER 2: THE NIGHTS WE TALKED ========== -->
+<section class="chapter" id="chapter-2" style="background: linear-gradient(180deg, #1a237e 0%, #3949ab 50%, #5c6bc0 100%);">
+  <div class="glass-card reveal" style="background:rgba(255,255,255,0.85);">
+    <div class="chapter-number" style="color:#5c6bc0;">Chapter Two</div>
+    <div class="chapter-emoji">🌙✨</div>
+    <h2 class="chapter-title font-display">The Nights We Talked Forever</h2>
+
+    <div class="night-sky">
+      <div class="night-moon">🌙</div>
+      <div class="floating-message msg1">"Good night... or is it morning? 😅"</div>
+      <div class="floating-message msg2">"Haha we talked for 5 hours! 😂"</div>
+      <div class="floating-message msg3">"I don't want to hang up... 💕"</div>
+      <div style="position:absolute;top:15%;left:30%;font-size:1.2rem;animation:twinkle 2s infinite;">⭐</div>
+      <div style="position:absolute;top:25%;right:25%;font-size:0.8rem;animation:twinkle 2s 0.5s infinite;">✨</div>
+      <div style="position:absolute;top:40%;left:50%;font-size:1rem;animation:twinkle 2s 1s infinite;">🌟</div>
+    </div>
+
+    <p class="chapter-text">
+      Days turned into nights, and nights turned into endless conversations. 
+      <br><br>
+      Late-night talks... laughter that echoed through the darkness... slowly, quietly, we were getting closer. 
+      <br><br>
+      <span style="color:#5c6bc0;font-weight:700;">Somewhere between "hello" and "goodnight," my heart started choosing you. 💫</span>
+    </p>
+
+    <div style="display:flex;justify-content:center;gap:1rem;margin-top:1rem;font-size:1.5rem;">
+      <span class="interactive-flower" onclick="revealMemory(this, 'Remember our first late night call? 📞💕')">🌸</span>
+      <span class="interactive-flower" onclick="revealMemory(this, 'The night we laughed until 3 AM? 😂🌙')">🌺</span>
+      <span class="interactive-flower" onclick="revealMemory(this, 'When you told me your secrets? 🤫💕')">🌷</span>
+      <span class="interactive-flower" onclick="revealMemory(this, 'The night I realized I liked you? 💘')">🌹</span>
+    </div>
+    <p id="memory-reveal-2" style="text-align:center;color:#ff8fab;font-size:0.85rem;margin-top:0.5rem;min-height:20px;font-weight:600;"></p>
+  </div>
+  <div class="scroll-hint" style="color:rgba(255,255,255,0.5);">👇</div>
+</section>
+
+<!-- ========== CHAPTER 3: THE MOMENT EVERYTHING CHANGED ========== -->
+<section class="chapter" id="chapter-3" style="background: linear-gradient(180deg, #fff8f0 0%, #ffd1dc 50%, #ff8fab 100%);">
+  <div class="glass-card reveal">
+    <div class="chapter-number">Chapter Three</div>
+    <div class="chapter-emoji" style="font-size:4rem;">💘</div>
+    <h2 class="chapter-title font-display">The Moment Everything Changed</h2>
+
+    <div style="width:100%;height:180px;background:linear-gradient(135deg,#ffd1dc,#e0c3fc);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:1rem 0;border:2px solid rgba(255,255,255,0.5);position:relative;overflow:hidden;">
+      <div style="font-size:5rem;animation:heartbeat 1.5s ease-in-out infinite;">💖</div>
+      <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,0.8);padding:4px 16px;border-radius:20px;font-size:0.75rem;font-weight:700;color:#ff8fab;">She said it first 🥺</div>
+    </div>
+
+    <p class="chapter-text">
+      <span style="color:#ff8fab;font-weight:700;font-size:1.1rem;">You were brave enough to say what your heart felt...</span>
+      <br><br>
+      And that changed my world. 
+      <br><br>
+      My confused heart slowly understood that I had found someone special. Someone I never wanted to lose. 
+      <br><br>
+      <em style="color:#e91e63;">You took the first step, and I'll spend forever grateful that you did. 💕</em>
+    </p>
+
+    <div class="photo-grid">
+      <div class="photo-slot">
+        <img src="4.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;">
+      </div>
+      <div class="photo-slot">
+              <img src="5.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+    </div>
+  </div>
+  <div class="scroll-hint">👇</div>
+</section>
+
+<!-- ========== CHAPTER 4: OUR LITTLE ADVENTURES ========== -->
+<section class="chapter" id="chapter-4" style="background: linear-gradient(180deg, #c8e6c9 0%, #a5d6a7 50%, #81c784 100%);">
+  <div class="glass-card reveal" style="background:rgba(255,255,255,0.9);">
+    <div class="chapter-number" style="color:#4caf50;">Chapter Four</div>
+    <div class="chapter-emoji">⛰️💕</div>
+    <h2 class="chapter-title font-display">Our Little Adventures</h2>
+
+    <div class="mountain-scene">
+      <div class="mountain mtn1"></div>
+      <div class="mountain mtn2"></div>
+      <div class="hiker-couple">👫</div>
+      <div class="flower-field">
+        <span>🌸</span><span>🌼</span><span>🌺</span><span>🌻</span><span>🌷</span><span>🌹</span><span>💐</span>
+      </div>
+      <div style="position:absolute;top:20px;left:20px;font-size:2rem;animation:twinkle 3s infinite;">☀️</div>
+      <div style="position:absolute;top:30px;right:30px;font-size:1.5rem;">☁️</div>
+    </div>
+
+    <p class="chapter-text">
+      Mountains, nature, flowers, and the most beautiful sky — our first hike together was magical. 
+      <br><br>
+      <span style="color:#4caf50;font-weight:700;">And do you know what made it truly unforgettable?</span>
+      <br><br>
+      <span style="font-size:1.1rem;color:#e91e63;font-weight:700;">Our first kiss happened during that adventure. 💋✨</span>
+      <br><br>
+      The mountains witnessed it, the wind carried it, and my heart has kept it safe ever since. 🏔️💕
+    </p>
+
+    <div class="photo-grid">
+      <div class="photo-slot">
+               <img src="6.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+      <div class="photo-slot">
+             <img src="6.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"> </div>
+      <div class="photo-slot" style="grid-column:span 2;">
+               <img src="7.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:16px;"></div>
+    </div>
+  </div>
+  <div class="scroll-hint" style="color:rgba(255,255,255,0.6);">👇</div>
+</section>
+
+<!-- ========== CHAPTER 5: WHY YOU ARE SPECIAL ========== -->
+<section class="chapter" id="chapter-5" style="background: linear-gradient(180deg, #fff8f0 0%, #ffd1dc 100%);">
+  <div class="glass-card reveal">
+    <div class="chapter-number">Chapter Five</div>
+    <div class="chapter-emoji">🌸✨</div>
+    <h2 class="chapter-title font-display">Why You Are Special</h2>
+
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="font-size:5rem;margin-bottom:0.5rem;">👩‍⚕️💕</div>
+      <p style="color:#ff8fab;font-weight:700;font-size:1.1rem;">My Cutiee Dikshya 🐱</p>
+    </div>
+
+    <div style="text-align:center;margin-bottom:1rem;">
+      <span class="quality-tag">😊 Cheerful</span>
+      <span class="quality-tag">🥹 Cute</span>
+      <span class="quality-tag">❤️ Lovely</span>
+      <span class="quality-tag">🌸 Beautiful</span>
+      <span class="quality-tag">✨ Special</span>
+      <span class="quality-tag">🧸 Playful</span>
+    </div>
+
+    <p class="chapter-text" style="text-align:center;font-weight:600;color:#666;">
+      Things I love about you:
+    </p>
+
+    <div class="love-item">
+      <span style="font-size:1.5rem;">😊</span>
+      <div>
+        <p style="font-weight:700;color:#ff8fab;">Your Beautiful Smile</p>
+        <p style="font-size:0.8rem;color:#999;">It lights up my entire world</p>
+      </div>
+    </div>
+
+    <div class="love-item">
+      <span style="font-size:1.5rem;">👀</span>
+      <div>
+        <p style="font-weight:700;color:#ff8fab;">Your Eyes</p>
+        <p style="font-size:0.8rem;color:#999;">I could get lost in them forever</p>
+      </div>
+    </div>
+
+    <div class="love-item">
+      <span style="font-size:1.5rem;">🎭</span>
+      <div>
+        <p style="font-weight:700;color:#ff8fab;">Your Cheerful Personality</p>
+        <p style="font-size:0.8rem;color:#999;">You make every room brighter</p>
+      </div>
+    </div>
+
+    <div class="love-item">
+      <span style="font-size:1.5rem;">🧸</span>
+      <div>
+        <p style="font-weight:700;color:#ff8fab;">Your Childish Playful Side</p>
+        <p style="font-size:0.8rem;color:#999;">It makes me fall for you every single day</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:1rem;font-size:1.2rem;">
+      <span class="interactive-flower" onclick="revealMemory(this, 'You are my favorite person in the whole world! 🌍💕')">🌸</span>
+      <span class="interactive-flower" onclick="revealMemory(this, 'I love every little thing about you! 💕')">🌺</span>
+      <span class="interactive-flower" onclick="revealMemory(this, 'You make me the happiest person alive! 🥰')">🌷</span>
+      <span class="interactive-flower" onclick="revealMemory(this, 'I am so lucky to have you, Cutiee! 💘')">🌹</span>
+    </div>
+    <p id="memory-reveal-5" style="text-align:center;color:#ff8fab;font-size:0.85rem;margin-top:0.5rem;min-height:20px;font-weight:600;"></p>
+  </div>
+  <div class="scroll-hint">👇</div>
+</section>
+
+<!-- ========== CHAPTER 6: THANK YOU, CUTIEE ========== -->
+<section class="chapter" id="chapter-6" style="background: linear-gradient(180deg, #fff3e0 0%, #ffe0b2 100%);">
+  <div class="glass-card reveal love-letter-bg">
+    <div class="chapter-number" style="color:#ff9800;">Chapter Six</div>
+    <div class="chapter-emoji">💌💕</div>
+    <h2 class="chapter-title font-display">Thank You, Cutiee</h2>
+
+    <div class="letter-text">
+      <p>My Dearest Cutiee,</p>
+      <br>
+      <p>There are so many things I want to thank you for...</p>
+      <br>
+      <p>💕 Thank you for your <strong>love</strong> — it fills my heart in ways I never knew were possible.</p>
+      <br>
+      <p>🌸 Thank you for your <strong>efforts</strong> — every little thing you do means the world to me.</p>
+      <br>
+      <p>🤗 Thank you for <strong>supporting me</strong> — through my highs and lows, you've been my rock.</p>
+      <br>
+      <p>⭐ Thank you for <strong>believing in my dreams</strong> — your faith in me makes me believe in myself.</p>
+      <br>
+      <p>🎂 Thank you for <strong>celebrating my birthday</strong> — you made me feel so special and loved.</p>
+      <br>
+      <p>💖 Most of all, thank you for <strong>making me feel loved</strong> — every single day.</p>
+      <br>
+      <p style="text-align:right;color:#ff8fab;">With all my heart,<br>Bimarsh 💕</p>
+    </div>
+  </div>
+  <div class="scroll-hint">👇</div>
+</section>
+
+<!-- ========== CHAPTER 7: YOUR DREAMS ========== -->
+<section class="chapter" id="chapter-7" style="background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);">
+  <div class="glass-card reveal" style="background:rgba(255,255,255,0.9);">
+    <div class="chapter-number" style="color:#4caf50;">Chapter Seven</div>
+    <div class="chapter-emoji">👩‍⚕️✨</div>
+    <h2 class="chapter-title font-display">Your Dreams</h2>
+
+    <div class="doctor-scene">
+      <div class="doctor-avatar">👩‍⚕️</div>
+      <div class="stethoscope" style="top:20%;left:30%;">🩺</div>
+      <div class="stethoscope" style="top:60%;right:25%;animation-delay:1s;">💊</div>
+      <div class="stethoscope" style="bottom:20%;left:40%;animation-delay:2s;">❤️</div>
+      <div style="position:absolute;top:15%;right:20%;font-size:1.5rem;animation:twinkle 2s infinite;">⭐</div>
+      <div style="position:absolute;bottom:15%;left:20%;font-size:1.2rem;animation:twinkle 2s 1s infinite;">✨</div>
+    </div>
+
+    <p class="chapter-text">
+      <span style="color:#4caf50;font-weight:700;font-size:1.1rem;">Becoming a doctor.</span>
+      <br><br>
+      That is your dream, Cutiee. And it's a beautiful one. 
+      <br><br>
+      I see how hard you work, how much you care, and how deeply you want to help people. 
+      <br><br>
+      <span style="color:#e91e63;font-weight:700;">I will always support your dreams and be proud of everything you achieve.</span>
+      <br><br>
+      One day, I'll be there when you wear that white coat, and I'll be the proudest person in the room. 🥼💕
+    </p>
+
+    <div style="text-align:center;margin-top:1rem;">
+      <span style="font-size:2rem;animation:heartbeat 1.5s infinite;display:inline-block;">🩺💕</span>
+    </div>
+  </div>
+  <div class="scroll-hint" style="color:rgba(255,255,255,0.6);">👇</div>
+</section>
+
+<!-- ========== CHAPTER 8: OUR FUTURE ========== -->
+<section class="chapter" id="chapter-8" style="background: linear-gradient(180deg, #e0c3fc 0%, #ce93d8 50%, #ba68c8 100%);">
+  <div class="glass-card reveal" style="background:rgba(255,255,255,0.9);">
+    <div class="chapter-number" style="color:#9c27b0;">Chapter Eight</div>
+    <div class="chapter-emoji">🌌💕</div>
+    <h2 class="chapter-title font-display">Our Future</h2>
+
+    <p class="chapter-text" style="text-align:center;">
+      This is our dream coming alive, Cutiee...
+      <br>
+      <span style="color:#9c27b0;font-weight:700;">Click each one to make a wish! ✨</span>
+    </p>
+
+    <div class="future-grid">
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Our dream house with a garden full of flowers 🏡🌸')">
+        <span class="future-emoji">🏡</span>
+        <span class="future-label">Our Home</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Traveling the world together ✈️🌍')">
+        <span class="future-emoji">✈️</span>
+        <span class="future-label">Travel</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Hiking adventures on every mountain ⛰️💕')">
+        <span class="future-emoji">⛰️</span>
+        <span class="future-label">Hiking</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Camping under a million stars 🏕️⭐')">
+        <span class="future-emoji">🏕️</span>
+        <span class="future-label">Camping</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Trying every delicious food together 🍜😋')">
+        <span class="future-emoji">🍜</span>
+        <span class="future-label">Food</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Watching the Northern Lights together 🌌✨')">
+        <span class="future-emoji">🌌</span>
+        <span class="future-label">Northern Lights</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Building a beautiful family someday 👨‍👩‍👧💕')">
+        <span class="future-emoji">👨‍👩‍👧</span>
+        <span class="future-label">Family</span>
+      </div>
+      <div class="future-item touch-feedback" onclick="makeWish(this, 'Growing old together, still holding hands 👴👵💕')">
+        <span class="future-emoji">💕</span>
+        <span class="future-label">Forever</span>
+      </div>
+    </div>
+
+    <p id="wish-reveal" style="text-align:center;color:#9c27b0;font-size:0.9rem;margin-top:1rem;min-height:24px;font-weight:700;"></p>
+  </div>
+  <div class="scroll-hint" style="color:rgba(255,255,255,0.6);">👇</div>
+</section>
+
+<!-- ========== LOVE QUIZ SECTION ========== -->
+<section class="quiz-section" id="quiz-section">
+  <div class="quiz-card reveal" id="quiz-card">
+    <!-- Quiz Start Screen -->
+    <div id="quiz-start">
+      <div class="quiz-emoji">🎮💕</div>
+      <h2 class="quiz-title font-display">The Love Quiz!</h2>
+      <p class="quiz-subtitle">A mini game just for you, Cutiee 🐱</p>
+      <p style="color:#888;font-size:0.85rem;margin-bottom:1.5rem;">Answer honestly... or try to! 😏</p>
+
+      <div style="font-size:3rem;margin-bottom:1rem;">🌸💖🌸</div>
+
+      <button class="btn-next" onclick="startQuiz()">
+        Start Quiz! 🎯
+      </button>
+    </div>
+
+    <!-- Quiz Question Screen -->
+    <div id="quiz-question-screen" style="display:none;">
+      <div class="quiz-counter" id="quiz-counter">Question 1 of 5</div>
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+      </div>
+
+      <div class="quiz-emoji" id="quiz-question-emoji">💘</div>
+      <div class="quiz-question" id="quiz-question-text">
+        Kitty, do you know you are the most beautiful girl in my whole world?
+      </div>
+
+      <div class="quiz-buttons" id="quiz-buttons">
+        <button class="btn-yes" id="btn-yes" onclick="quizAnswer(true)">Yes! 💚</button>
+        <button class="btn-no" id="btn-no" onclick="quizAnswer(false)">No 😤</button>
+      </div>
+
+      <div class="no-reaction" id="no-reaction"></div>
+    </div>
+
+    <!-- Yes Response Screen -->
+    <div id="quiz-yes-screen" style="display:none;">
+      <div class="yes-response">
+        <div class="yes-emoji">🥰</div>
+        <div class="yes-text" id="yes-response-text"></div>
+        <button class="btn-next" id="btn-next-q" onclick="nextQuizQuestion()">Next Question 💘</button>
+      </div>
+    </div>
+
+    <!-- How Much Screen -->
+    <div id="quiz-howmuch-screen" style="display:none;">
+      <div class="quiz-emoji">🤔💭</div>
+      <h3 style="font-size:1.3rem;font-weight:700;color:#9c27b0;margin-bottom:1rem;">How much do you love me, Kitty? 🐱💕</h3>
+
+      <div class="how-much-grid">
+        <button class="how-much-btn" onclick="howMuchAnswer('a-lot')">
+          <div style="font-size:1.5rem;">💕</div>
+          <div>A LOT!</div>
+        </button>
+        <button class="how-much-btn" onclick="howMuchAnswer('infinity')">
+          <div style="font-size:1.5rem;">🚀</div>
+          <div>To Infinity!</div>
+        </button>
+        <button class="how-much-btn" onclick="howMuchAnswer('more')">
+          <div style="font-size:1.5rem;">😏</div>
+          <div>More Than You!</div>
+        </button>
+        <button class="how-much-btn" onclick="howMuchAnswer('cant')">
+          <div style="font-size:1.5rem;">🥺</div>
+          <div>Can not Explain!</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- How Much Response -->
+    <div id="quiz-howmuch-response" style="display:none;">
+      <div class="yes-response">
+        <div class="yes-emoji" id="howmuch-emoji">💖</div>
+        <div class="yes-text" id="howmuch-response-text"></div>
+        <button class="btn-next" onclick="nextQuizQuestion()">Continue 💘</button>
+      </div>
+    </div>
+
+    <!-- Quiz Final Screen -->
+    <div id="quiz-final" style="display:none;">
+      <div class="quiz-final-emoji">💍💖</div>
+      <h2 style="font-size:1.8rem;font-weight:800;background:linear-gradient(135deg,#ff8fab,#e91e63,#9c27b0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:1rem;">You Did It, Kitty!</h2>
+      <div class="quiz-final-text">
+        You just said YES to forever with me! 💕<br><br>
+        Every answer made my heart grow bigger.<br><br>
+        I love you more than all the stars, all the flowers, and all the pizza in the world combined! 🍕🌌
+      </div>
+
+      <div style="margin:1.5rem 0;font-size:2rem;">
+        <span style="animation:heartbeat 1.5s infinite;display:inline-block;">💖</span>
+        <span style="animation:heartbeat 1.5s 0.3s infinite;display:inline-block;">💕</span>
+        <span style="animation:heartbeat 1.5s 0.6s infinite;display:inline-block;">💖</span>
+        <span style="animation:heartbeat 1.5s 0.9s infinite;display:inline-block;">💕</span>
+        <span style="animation:heartbeat 1.5s 1.2s infinite;display:inline-block;">💖</span>
+      </div>
+
+      <button class="btn-next" onclick="restartQuiz()">Play Again 🔄</button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL SECTION ========== -->
+<section class="final-section" id="final">
+  <div class="final-moon">🌙</div>
+
+  <div style="position:absolute;top:10%;left:10%;font-size:1.5rem;animation:twinkle 3s infinite;">⭐</div>
+  <div style="position:absolute;top:15%;right:15%;font-size:1rem;animation:twinkle 3s 1s infinite;">✨</div>
+  <div style="position:absolute;top:25%;left:30%;font-size:1.2rem;animation:twinkle 3s 0.5s infinite;">🌟</div>
+  <div style="position:absolute;bottom:30%;left:15%;font-size:1.3rem;animation:twinkle 3s 1.5s infinite;">💫</div>
+  <div style="position:absolute;bottom:20%;right:20%;font-size:1rem;animation:twinkle 3s 2s infinite;">⭐</div>
+
+  <div style="position:absolute;bottom:0;left:0;right:0;height:80px;display:flex;justify-content:space-around;align-items:flex-end;padding:0 20px;font-size:1.5rem;opacity:0.6;">
+    <span>🌸</span><span>🌺</span><span>🌷</span><span>🌹</span><span>💐</span><span>🌻</span><span>🌼</span>
+  </div>
+
+  <div class="reveal" style="text-align:center;z-index:10;">
+    <p class="final-text font-display" style="margin-bottom:2rem;">
+      <span style="font-size:clamp(1.5rem,7vw,2.2rem);color:#ffd1dc;font-weight:700;">Cutiee, always remember...</span>
+    </p>
+
+    <div style="background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);border-radius:24px;padding:2rem;border:1px solid rgba(255,255,255,0.2);max-width:380px;margin:0 auto;">
+      <p class="final-text" style="font-size:clamp(1rem,4vw,1.2rem);line-height:2.2;">
+        🌸 You are never alone.<br>
+        💕 I will be with you through every up and down.<br>
+        ⭐ I will support your dreams.<br>
+        💘 I will keep choosing you.<br>
+        🌙 I love you more than words can explain.<br>
+        ✨ Thank you for becoming the most beautiful chapter of my life.
+      </p>
+    </div>
+
+    <div style="margin:2rem 0;font-size:2rem;">
+      <span style="animation:heartbeat 1.5s infinite;display:inline-block;">❤️</span>
+      <span style="animation:heartbeat 1.5s 0.3s infinite;display:inline-block;">💕</span>
+      <span style="animation:heartbeat 1.5s 0.6s infinite;display:inline-block;">💖</span>
+      <span style="animation:heartbeat 1.5s 0.9s infinite;display:inline-block;">💕</span>
+      <span style="animation:heartbeat 1.5s 1.2s infinite;display:inline-block;">❤️</span>
+    </div>
+
+    <p class="final-signature">Forever yours,<br>Bimarsh 💘</p>
+
+    <p style="color:rgba(255,255,255,0.5);font-size:0.7rem;margin-top:2rem;">4 months of love. Forever to go. ✨</p>
+  </div>
+</section>
+
+</div>
+
+<script>
+
+// ========== FLOATING BACKGROUND ==========
+const floatingBg = document.getElementById('floating-bg');
+const flowers = ['🌸','🌺','🌷','🌹','💐','🌻','🌼','🍃'];
+const butterflies = ['🦋','🪰'];
+
+function createFloatingElement() {
+  const el = document.createElement('div');
+  el.className = 'flower-petal';
+  const isButterfly = Math.random() > 0.85;
+  el.textContent = isButterfly ? butterflies[Math.floor(Math.random()*butterflies.length)] : flowers[Math.floor(Math.random()*flowers.length)];
+  el.style.left = Math.random() * 100 + '%';
+  el.style.fontSize = (14 + Math.random() * 20) + 'px';
+  el.style.animationDuration = (5 + Math.random() * 8) + 's';
+  el.style.opacity = isButterfly ? 0.9 : 0.5;
+  floatingBg.appendChild(el);
+  setTimeout(() => el.remove(), 13000);
+}
+setInterval(createFloatingElement, 1200);
+
+function createSparkle() {
+  const s = document.createElement('div');
+  s.className = 'sparkle-particle';
+  s.textContent = '✨';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.fontSize = (8 + Math.random() * 16) + 'px';
+  floatingBg.appendChild(s);
+  setTimeout(() => s.remove(), 3000);
+}
+setInterval(createSparkle, 600);
+
+// ========== START STORY ==========
+function startStory() {
+  const intro = document.getElementById('intro-screen');
+  intro.classList.add('hidden-intro');
+
+  setTimeout(() => {
+    intro.style.display = 'none';
+    document.getElementById('main-content').style.display = 'block';
+    initScrollAnimations();
+    createNavDots();
+  }, 1200);
+}
+
+// ========== SCROLL ANIMATIONS ==========
+function initScrollAnimations() {
+  const reveals = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    document.getElementById('progress-fill').style.width = progress + '%';
+    updateNavDots();
+  });
+}
+
+// ========== NAV DOTS ==========
+function createNavDots() {
+  const chapters = document.querySelectorAll('.chapter, .quiz-section, .final-section');
+  const container = document.getElementById('nav-dots');
+  container.innerHTML = '';
+
+  chapters.forEach((ch, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.onclick = () => {
+      ch.scrollIntoView({ behavior: 'smooth' });
+    };
+    container.appendChild(dot);
+  });
+}
+
+function updateNavDots() {
+  const chapters = document.querySelectorAll('.chapter, .quiz-section, .final-section');
+  const dots = document.querySelectorAll('.nav-dot');
+  const scrollPos = window.scrollY + window.innerHeight / 2;
+
+  chapters.forEach((ch, i) => {
+    const top = ch.offsetTop;
+    const bottom = top + ch.offsetHeight;
+    if (scrollPos >= top && scrollPos < bottom) {
+      dots.forEach(d => d.classList.remove('active'));
+      if (dots[i]) dots[i].classList.add('active');
+    }
+  });
+}
+
+// ========== INTERACTIVE FEATURES ==========
+function revealMemory(el, text) {
+  el.classList.add('clicked');
+  setTimeout(() => el.classList.remove('clicked'), 600);
+
+  const section = el.closest('.glass-card');
+  const revealEl = section.querySelector('[id^="memory-reveal"]');
+  if (revealEl) {
+    revealEl.textContent = text;
+    revealEl.style.animation = 'none';
+    revealEl.offsetHeight;
+    revealEl.style.animation = 'popIn 0.5s ease';
+  }
+
+  createHeartBurst(el);
+}
+
+function makeWish(el, text) {
+  el.style.background = 'linear-gradient(135deg, #ffd1dc, #e0c3fc)';
+  el.style.color = '#fff';
+  el.querySelector('.future-label').style.color = '#fff';
+
+  document.getElementById('wish-reveal').textContent = '✨ ' + text;
+  createHeartBurst(el);
+}
+
+function createHeartBurst(element) {
+  const rect = element.getBoundingClientRect();
+  const hearts = ['💖','💕','💗','💝','💘','💓'];
+
+  for (let i = 0; i < 8; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = (rect.left + rect.width/2 + (Math.random()-0.5)*60) + 'px';
+      h.style.top = (rect.top + rect.height/2 + (Math.random()-0.5)*60) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }, i * 100);
+  }
+}
+
+// ========== LOVE QUIZ ==========
+const quizQuestions = [
+  {
+    emoji: "💘",
+    text: "Kitty, do you know you are the most beautiful girl in my whole world?",
+    yesResponse: "I KNEW IT! Because it is the absolute TRUTH! You are my entire universe, Kitty! 🌌💖"
+  },
+  {
+    emoji: "☕💕",
+    text: "Would you share a million morning coffees with me, even when I am grumpy?",
+    yesResponse: "Even my worst mornings become perfect because of you, Kitty! You are my caffeine AND my sunshine! ☀️💕"
+  },
+  {
+    emoji: "🌙✨",
+    text: "Can I be the last person you think about before you sleep every night?",
+    yesResponse: "I will send you all the sweet dreams through the stars, my Kitty! Sleep tight knowing you are loved! 🌟💖"
+  },
+  {
+    emoji: "🍕😋",
+    text: "Would you share your LAST slice of pizza with me? (This is serious, Kitty!)",
+    yesResponse: "WOW! Now THAT is true love! You would give me your LAST pizza slice?! I am the luckiest person alive! 🍕💘"
+  },
+  {
+    emoji: "⏳💍",
+    text: "Will you let me love you today, tomorrow, and every single day after that?",
+    yesResponse: "FOREVER starts NOW, my beautiful Kitty! I promise to love you more every single day! 💍💖"
+  }
+];
+
+const noReactions = [
+  "Whaaat?! Kitty, are you sure? 🥺💔",
+  "Pretty please with cherries on top? 🍒🥺",
+  "What if I say you are the cutest Kitty ever? 🐱💕",
+  "I will give you unlimited head pats! 🐱👋",
+  "I will buy you ALL the treats! 🍪🍫",
+  "Catch me if you can! 😜🏃💨",
+  "Too slow! Try again! 🏃‍♂️💨",
+  "Nope nope nope! You HAVE to say yes! 😤💕",
+  "My heart is crying! 😢💔",
+  "Okay okay, I surrender... but you still love me! 😏💖"
+];
+
+const howMuchResponses = {
+  'a-lot': { emoji: "🥰💖", text: "A LOT?! That is understating it, Kitty! I love you MORE than a lot — I love you to the moon, around the galaxy, and back infinity times! 🌌💘" },
+  'infinity': { emoji: "🚀💖", text: "To infinity and beyond?! Buzz Lightyear has NOTHING on our love, Kitty! Our love is bigger than the entire universe! 🌠💕" },
+  'more': { emoji: "😏💘", text: "More than I love YOU?! That is IMPOSSIBLE, Kitty! I love you more than every grain of sand, every drop of rain, and every star combined! You win this one! 🏆💖" },
+  'cant': { emoji: "🥺💕", text: "Words can not explain it?! I feel the EXACT same way, Kitty! Our love is too big, too deep, too magical for any language! It can only be felt! 💫💘" }
+};
+
+let currentQuizQ = 0;
+let noClickCount = 0;
+let noRunIndex = 0;
+
+function startQuiz() {
+  currentQuizQ = 0;
+  noClickCount = 0;
+  noRunIndex = 0;
+  document.getElementById('quiz-start').style.display = 'none';
+  document.getElementById('quiz-question-screen').style.display = 'block';
+  showQuizQuestion();
+}
+
+function showQuizQuestion() {
+  const q = quizQuestions[currentQuizQ];
+  document.getElementById('quiz-counter').textContent = 'Question ' + (currentQuizQ + 1) + ' of ' + quizQuestions.length;
+  document.getElementById('quiz-progress-bar').style.width = ((currentQuizQ / quizQuestions.length) * 100) + '%';
+  document.getElementById('quiz-question-emoji').textContent = q.emoji;
+  document.getElementById('quiz-question-text').textContent = q.text;
+  document.getElementById('no-reaction').textContent = '';
+
+  // Reset No button
+  const noBtn = document.getElementById('btn-no');
+  noBtn.classList.remove('btn-no-running');
+  noBtn.style.position = 'relative';
+  noBtn.style.left = 'auto';
+  noBtn.style.top = 'auto';
+  noBtn.style.transform = 'none';
+  noBtn.textContent = 'No 😤';
+
+  // Show buttons
+  document.getElementById('quiz-buttons').style.display = 'flex';
+}
+
+function quizAnswer(isYes) {
+  if (!isYes) {
+    handleNoClick();
+    return;
+  }
+
+  // Yes clicked!
+  const q = quizQuestions[currentQuizQ];
+  document.getElementById('yes-response-text').textContent = q.yesResponse;
+
+  // Heart burst
+  for (let i = 0; i < 15; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = ['💖','💕','💗','💝','💘'][Math.floor(Math.random()*5)];
+      h.style.left = (40 + Math.random() * 20) + '%';
+      h.style.top = (40 + Math.random() * 20) + '%';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }, i * 80);
+  }
+
+  document.getElementById('quiz-question-screen').style.display = 'none';
+  document.getElementById('quiz-yes-screen').style.display = 'block';
+}
+
+function handleNoClick() {
+  const noBtn = document.getElementById('btn-no');
+  const reaction = document.getElementById('no-reaction');
+
+  noClickCount++;
+
+  if (noClickCount <= 3) {
+    // First 3 clicks: show funny text + shake
+    reaction.textContent = noReactions[Math.min(noClickCount - 1, 2)];
+    noBtn.style.animation = 'shakeText 0.4s ease-in-out';
+    setTimeout(() => { noBtn.style.animation = ''; }, 400);
+  } else {
+    // After 3 clicks: button runs away EVERY time!
+    noBtn.classList.add('btn-no-running');
+
+    const card = document.getElementById('quiz-card');
+    const cardRect = card.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    // Calculate random position within card bounds
+    const maxX = cardRect.width - btnRect.width - 20;
+    const maxY = cardRect.height - btnRect.height - 20;
+
+    const newX = 10 + Math.random() * maxX;
+    const newY = 10 + Math.random() * maxY;
+
+    noBtn.style.left = newX + 'px';
+    noBtn.style.top = newY + 'px';
+
+    const runText = noReactions[3 + (noRunIndex % (noReactions.length - 3))];
+    reaction.textContent = runText;
+    noRunIndex++;
+
+    // Also make the button text funnier
+    const funnyTexts = ["Catch me! 😜", "Too slow! 🏃", "Nope! 😤", "You missed! 😏", "Over here! 👋", "Try again! 💨"];
+    noBtn.textContent = funnyTexts[noRunIndex % funnyTexts.length];
+  }
+}
+
+function nextQuizQuestion() {
+  currentQuizQ++;
+
+  // Insert "How Much" after question 3
+  if (currentQuizQ === 3) {
+    document.getElementById('quiz-yes-screen').style.display = 'none';
+    document.getElementById('quiz-howmuch-screen').style.display = 'block';
+    return;
+  }
+
+  if (currentQuizQ < quizQuestions.length) {
+    document.getElementById('quiz-yes-screen').style.display = 'none';
+    document.getElementById('quiz-question-screen').style.display = 'block';
+    showQuizQuestion();
+  } else {
+    showQuizFinal();
+  }
+}
+
+function howMuchAnswer(choice) {
+  const r = howMuchResponses[choice];
+  document.getElementById('howmuch-emoji').textContent = r.emoji;
+  document.getElementById('howmuch-response-text').textContent = r.text;
+
+  // Heart burst
+  for (let i = 0; i < 20; i++) {
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart-burst';
+      h.textContent = ['💖','💕','💗','💝','💘'][Math.floor(Math.random()*5)];
+      h.style.left = (40 + Math.random() * 20) + '%';
+      h.style.top = (40 + Math.random() * 20) + '%';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }, i * 80);
+  }
+
+  document.getElementById('quiz-howmuch-screen').style.display = 'none';
+  document.getElementById('quiz-howmuch-response').style.display = 'block';
+}
+
+function showQuizFinal() {
+  document.getElementById('quiz-yes-screen').style.display = 'none';
+  document.getElementById('quiz-howmuch-response').style.display = 'none';
+  document.getElementById('quiz-final').style.display = 'block';
+
+  // Confetti explosion
+  const confettiEmojis = ['🌸','🌺','🌷','🌹','💐','🌻','🌼','💖','💕','💗','💝','💘','✨','⭐','🌟'];
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.textContent = confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)];
+      c.style.left = Math.random() * 100 + '%';
+      c.style.fontSize = (15 + Math.random() * 25) + 'px';
+      c.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }, i * 60);
+  }
+}
+
+function restartQuiz() {
+  currentQuizQ = 0;
+  noClickCount = 0;
+  noRunIndex = 0;
+  document.getElementById('quiz-final').style.display = 'none';
+  document.getElementById('quiz-start').style.display = 'block';
+}
+
+// ========== TOUCH FEEDBACK ==========
+document.addEventListener('touchstart', function() {}, {passive: true});
+
+// ========== INIT ==========
+window.addEventListener('load', () => {
+  for (let i = 0; i < 5; i++) {
+    setTimeout(createFloatingElement, i * 300);
+  }
+});
+</script>
+
+</body>
+</html>
